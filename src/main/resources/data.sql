@@ -181,3 +181,41 @@ INSERT INTO LIGNE (COMMANDE_NUMERO, MEDICAMENT_REFERENCE, QUANTITE) VALUES
 (6, 6, 110), (6, 16, 65), (6, 26, 85), (6, 36, 60), (6, 91, 70),
 (7, 7, 80), (7, 17, 50), (7, 27, 95), (7, 37, 55), (7, 100, 45),
 (8, 8, 100), (8, 18, 75), (8, 28, 80), (8, 38, 70), (8, 48, 60);
+-- Insertion des fournisseurs
+INSERT INTO FOURNISSEUR (ID, NOM, EMAIL) VALUES
+(1, 'PharmaDistrib', 'adamchabani12345+fournisseur1@gmail.com'),
+(2, 'MediSupply', 'adamchabani12345+fournisseur2@gmail.com'),
+(3, 'SantePro', 'adamchabani12345+fournisseur3@gmail.com'),
+(4, 'BioMed', 'adamchabani12345+fournisseur4@gmail.com'),
+(5, 'AlphaPharm', 'adamchabani12345+fournisseur5@gmail.com');
+ALTER TABLE FOURNISSEUR ALTER COLUMN id RESTART WITH 6;
+
+-- Association fournisseurs <-> catégories
+-- Chaque catégorie a au moins 2 fournisseurs
+
+-- Catégorie 1 : Antalgiques → fournisseurs 1, 2
+INSERT INTO CATEGORIE_FOURNISSEUR (CATEGORIE_CODE, FOURNISSEUR_ID) VALUES (1, 1), (1, 2);
+-- Catégorie 2 : Anti-inflammatoires → fournisseurs 2, 3
+INSERT INTO CATEGORIE_FOURNISSEUR (CATEGORIE_CODE, FOURNISSEUR_ID) VALUES (2, 2), (2, 3);
+-- Catégorie 3 : Antibiotiques → fournisseurs 1, 3
+INSERT INTO CATEGORIE_FOURNISSEUR (CATEGORIE_CODE, FOURNISSEUR_ID) VALUES (3, 1), (3, 3);
+-- Catégorie 4 : Antihypertenseurs → fournisseurs 2, 4
+INSERT INTO CATEGORIE_FOURNISSEUR (CATEGORIE_CODE, FOURNISSEUR_ID) VALUES (4, 2), (4, 4);
+-- Catégorie 5 : Antidiabétiques → fournisseurs 3, 4
+INSERT INTO CATEGORIE_FOURNISSEUR (CATEGORIE_CODE, FOURNISSEUR_ID) VALUES (5, 3), (5, 4);
+-- Catégorie 6 : Antihistaminiques → fournisseurs 1, 5
+INSERT INTO CATEGORIE_FOURNISSEUR (CATEGORIE_CODE, FOURNISSEUR_ID) VALUES (6, 1), (6, 5);
+-- Catégorie 7 : Vitamines → fournisseurs 2, 5
+INSERT INTO CATEGORIE_FOURNISSEUR (CATEGORIE_CODE, FOURNISSEUR_ID) VALUES (7, 2), (7, 5);
+-- Catégorie 8 : Cardiovasculaires → fournisseurs 3, 5
+INSERT INTO CATEGORIE_FOURNISSEUR (CATEGORIE_CODE, FOURNISSEUR_ID) VALUES (8, 3), (8, 5);
+-- Catégorie 9 : Gastro-intestinaux → fournisseurs 1, 4
+INSERT INTO CATEGORIE_FOURNISSEUR (CATEGORIE_CODE, FOURNISSEUR_ID) VALUES (9, 1), (9, 4);
+-- Catégorie 10 : Respiratoires → fournisseurs 2, 4
+INSERT INTO CATEGORIE_FOURNISSEUR (CATEGORIE_CODE, FOURNISSEUR_ID) VALUES (10, 2), (10, 4);
+-- Médicaments avec stock bas pour tester le réapprovisionnement
+UPDATE MEDICAMENT SET UNITES_EN_STOCK = 5 WHERE NOM = 'Paracétamol 500mg';
+UPDATE MEDICAMENT SET UNITES_EN_STOCK = 3 WHERE NOM = 'Amoxicilline 500mg';
+UPDATE MEDICAMENT SET UNITES_EN_STOCK = 2 WHERE NOM = 'Insuline Rapide';
+UPDATE MEDICAMENT SET UNITES_EN_STOCK = 1 WHERE NOM = 'Cétirizine 10mg';
+UPDATE MEDICAMENT SET UNITES_EN_STOCK = 4 WHERE NOM = 'Oméprazole 20mg';
